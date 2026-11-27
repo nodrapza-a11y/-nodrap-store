@@ -1,35 +1,69 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NODRAP-FASHION</title>
-<style>
-body{font-family:Arial;text-align:center;background:#f5f5f5;margin:0}
-header{background:#000;color:#fff;padding:20px;font-weight:900;font-size:22px}
-.card{background:#fff;margin:15px;padding:15px;border-radius:15px}
-button{background:#ff3b00;color:#fff;border:none;padding:12px 20px;border-radius:20px;font-weight:bold}
-</style>
-</head>
-<body>
-<header>NODRAP-FASHION</header>
-<h1>NEW DROP</h1>
-<p>South African streetwear. Built in the hood, worn everywhere.</p>
-<div class="card">
-<h3>Joburg Nights Hoodie</h3>
-<p>R749</p>
-<button>Add to Cart</button>
-</div>
-<div class="card">
-<h3>Nodrap Oversized Tee - Black</h3>
-<p>R349</p>
-<button>Add to Cart</button>
-</div>
-<div class="card">
-<h3>Nodrap Cap</h3>
-<p>R249</p>
-<button>Add to Cart</button>
-</div>
-<p>WhatsApp orders: PUT-YOUR-NUMBER-HERE</p>
-<p>Instagram: @n0drap</p>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>nodrap.com | NODRAP-FASHION</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#111;padding-bottom:80px}
+.top{padding:14px}.logo{font-weight:900;font-size:34px}.logo span{font-weight:400;color:#ff3b00}
+.search{display:flex;background:#f2f0eb;border-radius:30px;padding:12px 16px;margin:14px 0}.search input{border:none;background:none;outline:none;flex:1;font-size:15px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px}.cats button{white-space:nowrap;padding:10px 18px;border-radius:25px;border:none;background:#f2f0eb;font-weight:600;cursor:pointer}.cats button.active{background:#111;color:#fff}
+.hero{margin:0 14px;border-radius:14px;background:#111;color:#fff;padding:22px}.hero h2{font-size:28px;margin:0}.hero p{opacity:.8}.hero button{background:#ff3b00;color:#fff;border:none;padding:11px 20px;border-radius:25px;font-weight:800;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}.card img{width:100%;height:220px;object-fit:cover;border-radius:12px;background:#eee}.card h3{font-size:14px;margin:8px 0 2px}.card .price{font-weight:800}.card button{width:100%;background:#111;color:#fff;border:none;padding:11px;border-radius:25px;font-weight:700;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 0;z-index:20}.bottom div{text-align:center;font-size:12px}
+.drawer{position:fixed;right:0;top:0;width:100%;max-width:400px;height:100%;background:#fff;padding:18px;overflow-y:auto;z-index:30}.drawer.hidden{display:none}.drawer input,.drawer select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:12px}.drawer button{width:100%;padding:13px;border-radius:25px;border:none;background:#ff3b00;color:#fff;font-weight:800;margin-top:8px}
+</style></head><body>
+<div class="top"><div class="logo">nodrap<span>.com</span></div><div style="font-size:13px;color:#666">NODRAP-FASHION • PAXI delivery nationwide</div><div class="search">🔍 <input id="search" placeholder="Search for products..."></div></div>
+<div class="cats"><button class="cat active" data-cat="all">All</button><button class="cat" data-cat="tshirt">T-Shirts</button><button class="cat" data-cat="hoodie">Hoodies & Crewnecks</button><button class="cat" data-cat="kids">Kids & Teens</button></div>
+<div class="hero"><h2>NODRAP<br>STUDIO DROP 🔥</h2><p>Stand Out. Stay You.<br>Free PAXI delivery over R800</p><button onclick="document.getElementById('grid').scrollIntoView()">SHOP NOW →</button></div>
+<main class="grid" id="grid"></main>
+<div style="padding:0 14px 20px;font-size:13px;color:#555"><b>Delivery:</b> PAXI nationwide 3-5 days • <b>Returns:</b> 7 days • <b>Instagram:</b> @n0drap • <b>Pay securely with Paystack</b> - Card / Capitec Pay / Apple Pay</div>
+<div class="bottom"><div>⌂<br>Home</div><div>☰<br>Shop</div><div onclick="openCart()">🛒 (<span id="cartCount">0</span>)<br>Cart</div><div>♡<br>Saved</div><div>○<br>Profile</div></div>
+<div id="cartDrawer" class="drawer hidden"><h2>Your Cart 🛒</h2><div id="cartItems"></div><p>Subtotal: R<span id="subtotal">0</span></p><p>Delivery (PAXI): R<span id="delivery">0</span> <small>Free over R800</small></p><h3>Total: R<span id="total">0</span></h3><input id="custName" placeholder="Full name"><input id="custPhone" placeholder="Phone / WhatsApp"><input id="custAddress" placeholder="Delivery address / PAXI point"><select><option>S</option><option>M</option><option>L</option><option>XL</option><option>Kids Size - tell us in notes</option></select><button onclick="pay()">PAY NOW WITH PAYSTACK →</button><p id="orderMsg" style="font-size:13px"></p><button onclick="closeCart()" style="background:#111">Continue Shopping</button></div>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+const PAYSTACK_PUBLIC_KEY="pk_test_XXXXXXXXXXXXXXXX";
+const products=[{id:1,brand:"NODRAP",name:'NODRAP Ripped Tee - Black',price:299,cat:'tshirt',tag:'NEW'},
+{id:2,brand:"NODRAP",name:'NODRAP Mini Logo Tee - Black',price:300,cat:'tshirt',tag:''},
+{id:3,brand:"NODRAP",name:'NODRAP Mini Logo Essential Tee',price:300,cat:'tshirt',tag:''},
+{id:4,brand:"NODRAP",name:'NODRAP-Hustle Kid Tee',price:295,cat:'tshirt',tag:''},
+{id:5,brand:"NODRAP",name:'NODRAP Sleeve Script Long Sleeve Tee',price:300,cat:'tshirt',tag:''},
+{id:6,brand:"NODRAP",name:'NODRAP "Bigger Dreams" Graphic Tee - Black',price:280,cat:'tshirt',tag:'BEST SELLER'},
+{id:7,brand:"NODRAP",name:'NODRAP Three Color Tee - Kids & Teens',price:195,cat:'kids',tag:'KIDS'},
+{id:8,brand:"NODRAP",name:'NODRAP Kids Superheroes Tee - Fire, Aqua, Thunder',price:145,cat:'kids',tag:'KIDS'},
+{id:9,brand:"NODRAP",name:'NODRAP "STAND OUT. STAY YOU." Tee - Signature',price:312,cat:'tshirt',tag:'SIGNATURE'},
+{id:10,brand:"NODRAP",name:'NODRAP 20 Mesh Jersey - Black / White',price:329,cat:'tshirt',tag:'NEW'},
+{id:11,brand:"NODRAP",name:'NODRAP Kids Essential Tee - Mini Culture',price:165,cat:'kids',tag:'KIDS'},
+{id:12,brand:"NODRAP",name:'NODRAP - The Folded N Signature Tee - Black',price:299,cat:'tshirt',tag:'SIGNATURE'},
+{id:13,brand:"NODRAP",name:'NODRAP - Barbed Wire Signature Hoodie - Black',price:350,cat:'hoodie',tag:'HOODIE'},
+{id:14,brand:"NODRAP",name:'NODRAP APPAREL - Varsity Tee',price:269,cat:'tshirt',tag:''},
+{id:15,brand:"NODRAP",name:'NODRAP - Put On Your Swag Tee',price:290,cat:'tshirt',tag:''},
+{id:16,brand:"NODRAP",name:'NODRAP Box Logo Crewneck - Unisex',price:360,cat:'hoodie',tag:'CREWNECK'},
+{id:17,brand:"NODRAP",name:'NODRAP Put On Your Swag - Hoodie',price:329,cat:'hoodie',tag:'HOODIE'},
+{id:18,brand:"NODRAP",name:'NODRAP Racing Africa - Premium Edition',price:325,cat:'tshirt',tag:'PREMIUM'},
+{id:19,brand:"NODRAP",name:'NODRAP Studio Sneaker Crewneck + Tee',price:325,cat:'hoodie',tag:'BUNDLE'}];
+let cart=[];let cur="all";
+function render(){const q=document.getElementById('search').value.toLowerCase();const g=document.getElementById('grid');g.innerHTML="";products.filter(p=>(cur==="all"||p.cat===cur)&&p.name.toLowerCase().includes(q)).forEach(p=>{g.innerHTML+=`<div class="card"><img src="https://via.placeholder.com/400x500?text=${encodeURIComponent(p.name)}" alt="${p.name}"><div style="font-size:11px;color:#888">NODRAP ${p.tag?`• <span style="color:#ff3b00">${p.tag}</span>`:""}</div><h3>${p.name}</h3><div class="price">R ${p.price}</div><button onclick="add(${p.id})">ADD TO CART</button></div>`})}
+function add(id){const it=cart.find(i=>i.id===id);if(it)it.qty++;else cart.push({id,qty:1});update();openCart()}
+function update(){document.getElementById('cartCount').innerText=cart.reduce((s,i)=>s+i.qty,0);let sub=0,html="";cart.forEach(i=>{const p=products.find(x=>x.id===i.id);sub+=p.price*i.qty;html+=`<p>${p.name} x ${i.qty} - R${p.price*i.qty} <button onclick="rem(${i.id})">x</button></p>`});const del=sub===0?0:(sub>=800?0:99);document.getElementById('cartItems').innerHTML=html||"Cart is empty";document.getElementById('subtotal').innerText=sub;document.getElementById('delivery').innerText=del;document.getElementById('total').innerText=sub+del}
+function rem(id){cart=cart.filter(i=>i.id!==id);update()}
+function openCart(){document.getElementById('cartDrawer').classList.remove('hidden')}function closeCart(){document.getElementById('cartDrawer').classList.add('hidden')}
+function pay(){const name=document.getElementById('custName').value;const phone=document.getElementById('custPhone').value;const total=parseInt(document.getElementById('total').innerText);if(!name||!phone||total===0){alert("Add name, phone and products first");return}if(PAYSTACK_PUBLIC_KEY.includes("XXXX")){document.getElementById('orderMsg').innerHTML="✅ Demo order received for "+name+"! Add your Paystack Public Key (pk_live_) in the code to take REAL payments. We will contact you on "+phone;return}let h=PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:phone+"@nodrap.com",amount:total*100,currency:"ZAR",ref:"ND"+Math.floor(1000+Math.random()*9000),callback:function(r){document.getElementById('orderMsg').innerHTML="✅ Payment successful! Ref: "+r.reference;cart=[];update()},onClose:function(){alert("Payment cancelled")} });h.openIframe()}
+document.getElementById('search').oninput=render;document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');cur=b.dataset.cat;render()});render();update();
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
